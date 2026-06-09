@@ -1,0 +1,172 @@
+import type * as React from "react";
+import type { FormEvent } from "react";
+import type { AiStrictness, ApiKeySummary, DeveloperUsage, ExploreDirection, LengthPreference, LlmProvider, OutputFormat, PlanCapabilities, PromptMode, RewriteDepth, RewriteMethod, RewriteResponse, RewriteRunSummary, RewriteVariant, StyleStrength, TargetMode, VoiceDetail, VoiceFeedbackKind, VoiceFeedbackRating, VoiceModeContext, VoiceWithModes } from "./types";
+
+export type User = { id: string; email: string; emailVerifiedAt?: string | null };
+export type ModeSeedInput = {
+  name: string;
+  description?: string | null;
+  seedPurpose?: string | null;
+  seedInstruction?: string | null;
+  seedContext?: VoiceModeContext;
+};
+export type AuthMode = "login" | "signup";
+export type Setter<T> = React.Dispatch<React.SetStateAction<T>>;
+
+export type RewriteRequestPayload = {
+  sourceText: string;
+  personaId: string | null;
+  modeId: string | null;
+  styleSample: string | null;
+  directionVariantText: string | null;
+  exploreDirection: ExploreDirection | null;
+  customExploreInstruction: string | null;
+  outputFormat: OutputFormat;
+  promptMode: PromptMode;
+  targetMode: TargetMode;
+  lengthPreference: LengthPreference;
+  instructionBlurb: string | null;
+  provider: LlmProvider;
+  rewriteMethod: RewriteMethod;
+  modelOverride: string | null;
+  variantCount: number;
+  temperature: number;
+  rewriteDepth: RewriteDepth;
+  styleStrength: StyleStrength;
+  aiStrictness: AiStrictness;
+  internalRefine: boolean;
+  antiAiCleanup: boolean;
+  evaluationEnabled: boolean;
+  improvedFinalEnabled: boolean;
+};
+
+export type PublicInfoPageName = "benefits" | "use-cases" | "pricing" | "api" | "about" | "privacy" | "terms";
+
+export type AppState = {
+  email: string;
+  setEmail: Setter<string>;
+  password: string;
+  setPassword: Setter<string>;
+  confirmPassword: string;
+  setConfirmPassword: Setter<string>;
+  sourceText: string;
+  setSourceText: Setter<string>;
+  styleSample: string;
+  setStyleSample: Setter<string>;
+  targetMode: TargetMode;
+  setTargetMode: Setter<TargetMode>;
+  lengthPreference: LengthPreference;
+  setLengthPreference: Setter<LengthPreference>;
+  outputFormat: OutputFormat;
+  setOutputFormat: Setter<OutputFormat>;
+  promptMode: PromptMode;
+  setPromptMode: Setter<PromptMode>;
+  instructionBlurb: string;
+  setInstructionBlurb: Setter<string>;
+  provider: LlmProvider;
+  setProvider: Setter<LlmProvider>;
+  rewriteMethod: RewriteMethod;
+  setRewriteMethod: Setter<RewriteMethod>;
+  modelOverride: string;
+  setModelOverride: Setter<string>;
+  variantCount: number;
+  setVariantCount: Setter<number>;
+  temperature: number;
+  setTemperature: Setter<number>;
+  rewriteDepth: RewriteDepth;
+  setRewriteDepth: Setter<RewriteDepth>;
+  styleStrength: StyleStrength;
+  setStyleStrength: Setter<StyleStrength>;
+  aiStrictness: AiStrictness;
+  setAiStrictness: Setter<AiStrictness>;
+  internalRefine: boolean;
+  setInternalRefine: Setter<boolean>;
+  antiAiCleanup: boolean;
+  setAntiAiCleanup: Setter<boolean>;
+  evaluationEnabled: boolean;
+  setEvaluationEnabled: Setter<boolean>;
+  improvedFinalEnabled: boolean;
+  setImprovedFinalEnabled: Setter<boolean>;
+  activeExploreDirection: ExploreDirection | null;
+  activeCustomExploreInstruction: string | null;
+  result: RewriteResponse | null;
+  error: string | null;
+  isLoading: boolean;
+  history: RewriteRunSummary[];
+  isHistoryLoading: boolean;
+  voices: VoiceWithModes[];
+  voiceDetail: VoiceDetail | null;
+  selectedVoiceId: string;
+  setSelectedVoiceId: Setter<string>;
+  selectedModeId: string;
+  setSelectedModeId: Setter<string>;
+  isVoicesLoading: boolean;
+  isVoiceDetailLoading: boolean;
+  isSavingVoiceSample: boolean;
+  savingVoiceSampleStage: "processing" | "context" | "style" | "updating" | null;
+  savedFeedbackByVariantId: Record<string, string[]>;
+  copiedVariantId: string | null;
+  toastMessage: string | null;
+  developerModeEnabled: boolean;
+  setDeveloperModeEnabled: Setter<boolean>;
+  planCapabilities: PlanCapabilities;
+  isOnboardingOpen: boolean;
+  setIsOnboardingOpen: Setter<boolean>;
+  apiKeys: ApiKeySummary[];
+  developerUsage: DeveloperUsage | null;
+  newApiKeySecret: string | null;
+  isDeveloperLoading: boolean;
+  createApiKey: (name: string) => Promise<void>;
+  revokeApiKey: (id: string) => Promise<void>;
+  refreshDeveloperData: () => Promise<void>;
+  createVoice: (input: { name: string; description?: string | null }) => Promise<void>;
+  updateVoice: (voiceId: string, input: { name?: string; description?: string | null; status?: "active" | "archived"; defaultModeId?: string | null }) => Promise<void>;
+  updateVoiceMode: (modeId: string, input: {
+    name?: string;
+    description?: string | null;
+    seedPurpose?: string | null;
+    seedInstruction?: string | null;
+    seedContext?: VoiceModeContext;
+    context?: VoiceModeContext;
+    isDefault?: boolean;
+  }) => Promise<void>;
+  deleteVoiceMode: (modeId: string) => Promise<void>;
+  submitAuth: (mode: AuthMode) => Promise<void>;
+  submitRewrite: (event: FormEvent<HTMLFormElement>) => Promise<void>;
+  runRewrite: (overrides?: Partial<RewriteRequestPayload>) => Promise<void>;
+  refreshHistory: () => Promise<void>;
+  refreshVoices: () => Promise<void>;
+  refreshVoiceDetail: (voiceId?: string) => Promise<void>;
+  createVoiceMode: (input: ModeSeedInput) => Promise<void>;
+  saveStyleSampleToVoice: () => Promise<void>;
+  saveVoiceSample: (input: {
+    title?: string | null;
+    rawText: string;
+    userContextNote?: string | null;
+    modeId?: string | null;
+  }) => Promise<void>;
+  updateVoiceSample: (sampleId: string, input: {
+    modeId?: string | null;
+    included?: boolean;
+  }) => Promise<void>;
+  deleteVoiceSample: (sampleId: string) => Promise<void>;
+  splitVoiceSampleIntoNewMode: (sampleId: string) => Promise<void>;
+  submitVoiceFeedback: (variant: RewriteVariant, feedback: {
+    rating: VoiceFeedbackRating | null;
+    kind: VoiceFeedbackKind;
+    quickTags: string[];
+    userNote?: string | null;
+  }) => Promise<void>;
+  loadRewriteRun: (id: string) => Promise<void>;
+  copyVariant: (variant: RewriteVariant) => Promise<void>;
+  useVariantAsSource: (variant: RewriteVariant) => void;
+  exploreVariantDirection: (
+    variant: RewriteVariant,
+    direction?: ExploreDirection | null,
+    customInstruction?: string | null,
+    overrides?: Partial<RewriteRequestPayload>
+  ) => Promise<void>;
+  clearWorkspace: () => void;
+  logout: () => Promise<void>;
+  navigate: (path: string) => void;
+};
