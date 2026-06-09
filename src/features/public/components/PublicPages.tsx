@@ -81,7 +81,7 @@ export function AuthPage({ mode, state }: { mode: AuthMode; state: AppState }) {
             <TextInputField label="Email" className="mt-6" type="email" value={state.email} onChange={(e) => state.setEmail(e.target.value)} required />
             <TextInputField label="Password" className="mt-4" type="password" value={state.password} onChange={(e) => state.setPassword(e.target.value)} required />
             {isSignup ? <TextInputField label="Confirm password" className="mt-4" type="password" value={state.confirmPassword} onChange={(e) => state.setConfirmPassword(e.target.value)} required /> : null}
-            <button className={`${primaryButtonClass} mt-6 w-full`} type="submit">{isSignup ? "Sign Up" : "Log in"}</button>
+            <button className={`${primaryButtonClass} mt-6 w-full`} type="submit">{isSignup ? "Enter demo app" : "Enter demo app"}</button>
             <FeedbackLine error={state.error} />
             {!isSignup ? <button className="mt-4 text-sm font-semibold text-[#1e3a5f]" type="button" onClick={() => state.navigate("/forgot-password")}>Forgot password?</button> : null}
             <button className="mt-5 text-sm font-semibold text-[#1e3a5f]" type="button" onClick={() => state.navigate(isSignup ? "/login" : "/signup")}>{isSignup ? "Already have an account? Log in." : "Need an account? Sign up."}</button>

@@ -48,15 +48,15 @@ export function useSession(input: {
 
   async function submitAuth(mode: AuthMode) {
     input.setError(null);
-    if (mode === "signup" && password !== confirmPassword) {
-      input.setError("Passwords do not match");
-      return;
-    }
     if (isPortfolioDemo) {
-      setUser({ id: "mock-user", email: email.trim() || "demo@example.com", emailVerifiedAt: new Date().toISOString() });
+      setUser({ id: "mock-user", email: email.trim() || "founder@example.com", emailVerifiedAt: new Date().toISOString() });
       setPassword("");
       setConfirmPassword("");
       input.navigate("/dashboard");
+      return;
+    }
+    if (mode === "signup" && password !== confirmPassword) {
+      input.setError("Passwords do not match");
       return;
     }
     try {

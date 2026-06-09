@@ -179,11 +179,11 @@ export function applyMockAppState(state: AppState, scenario: MockScenario | null
         isLoading: false
       };
     case "auth-login":
-      return { ...base, email: "stone@example.com", password: "", error: null };
+      return { ...base, email: "founder@example.com", password: "demo-password", error: null };
     case "auth-login-error":
       return { ...base, email: "stone@example.com", password: "wrong-password", error: "Could not log in with those credentials." };
     case "auth-signup":
-      return { ...base, email: "founder@example.com", password: "", error: null };
+      return { ...base, email: "founder@example.com", password: "demo-password", confirmPassword: "demo-password", error: null };
     case "auth-signup-error":
       return { ...base, email: "founder@example.com", password: "short", error: "Password must be at least 8 characters." };
     case "dashboard-empty":
